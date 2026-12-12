@@ -1,0 +1,38 @@
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d1d1b;--muted:#66665f;--line:#e2e2dc;--a:#2f6db5;--b:#c2571a;--bad:#b3261e;--good:#2e7d4f;--accent:#1d1d1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 48px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 14px}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:24px 0 8px}
+.lede{font-size:17px;max-width:72ch;margin:0 0 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.scenarios{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.scenarios button{border:0;background:none;padding:8px 22px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted)}
+.scenarios button.active{background:var(--accent);color:#fff}
+.scen-note{color:var(--muted);font-size:14px;margin:10px 0 4px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;margin-top:14px}
+.slider label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14px}
+.slider output{font-variant-numeric:tabular-nums}
+.slider input{width:100%;accent-color:var(--accent);margin:6px 0 2px}
+.tag{font-size:12px;color:var(--muted)}
+.tag.assume{display:inline-block;background:#fff3d6;color:#7a5600;border-radius:4px;padding:0 6px}
+.reset{margin-top:14px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:none;border:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;border-top:4px solid var(--a)}
+.card.b{border-top-color:var(--b)}
+.card h2{font-size:17px}.card .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}
+.card dt{color:var(--muted);font-size:14px}.card dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.bad{color:var(--bad)}.good{color:var(--good)}
+.verdict{margin:12px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.chart-wrap{position:relative;height:320px}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+ul{padding-left:20px;margin:0}
+a{color:var(--a)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+@media (max-width:600px){main{padding:20px 14px}section{padding:16px}.chart-wrap{height:260px}.scenarios button{padding:8px 16px}}

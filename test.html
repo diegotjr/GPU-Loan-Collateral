@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model check</title><link rel="stylesheet" href="style.css"></head>
+<body><main><section><h1>Model check</h1>
+<p class="hint">Runs the model at default inputs and compares it with the brief's "Results it must match" table. Same checks as <code>node test.js</code>.</p>
+<p id="summary"></p><pre id="out" style="white-space:pre-wrap;font-size:13px"></pre><p><a href="index.html">Back to the stress tester</a></p></section></main>
+<script src="model.js"></script><script src="test.js"></script>
+<script>const t=window.MODEL_TEST;document.getElementById('out').textContent=t.lines.join('\n');
+const s=document.getElementById('summary');s.textContent=t.fails?t.fails+' check(s) failed':'All 21 checks pass';s.className=t.fails?'bad':'good';</script>
+</body></html>

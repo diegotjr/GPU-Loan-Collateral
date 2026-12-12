@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU-Backed Loan Stress Tester</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Interactive model</p>
+    <h1>Can a GPU-backed loan be repaid?</h1>
+    <p class="lede">A lender finances ~<span id="fleetText">93,000</span> Nvidia H100 chips. The borrower repays by renting them out. Can it pay, and if not, are the chips worth enough? This page compares two $2.6B, five-year loans that differ only in how long the customer contracts last. <strong>Loan A</strong> has contracts for all 5 years (SOFR + 2.25%). <strong>Loan B</strong> has contracts for the first 3 years only (SOFR + 5.50%), after which the chips must be re-rented at whatever the market pays. Pick a scenario and move the sliders to stress it.</p>
+  </header>
+
+  <section class="controls" aria-label="Assumptions">
+    <div class="scenarios" role="group" aria-label="Scenario">
+      <button data-s="bull">Bull</button>
+      <button data-s="base" class="active">Base</button>
+      <button data-s="bear">Bear</button>
+    </div>
+    <p class="scen-note" id="scenNote"></p>
+    <div class="sliders" id="sliders"></div>
+    <button class="reset" id="reset">Reset to scenario defaults</button>
+  </section>
+
+  <section class="cards" id="cards" aria-label="Results"></section>
+
+  <section class="chart-box">
+    <h2>Debt service coverage (DSCR) by quarter</h2>
+    <p class="hint">Cash available for debt service ÷ interest and principal due. Below 1.00x, rental income can't cover the payment.</p>
+    <div class="chart-wrap"><canvas id="dscrChart"></canvas></div>
+  </section>
+
+  <section class="chart-box">
+    <h2>Chip value vs. amount owed</h2>
+    <p class="hint">Where the owed line sits above chip value, a lender seizing the chips would not recover everything. Both loans have the same balance schedule.</p>
+    <div class="chart-wrap"><canvas id="ltvChart"></canvas></div>
+  </section>
+
+  <section class="method">
+    <h2>How the model works</h2>
+    <p>Quarterly, over 20 quarters. Chip value at closing = loan ÷ advance rate; fleet = chip value ÷ $40,000 per GPU. Working GPUs shrink by the failure rate each year. Revenue = working GPUs × 2,190 hours × rent × utilization (100% at the contract rate while contracts run, then the re-rent rate and utilization). Operating costs = 32.3% of the contract rate per working GPU-hour, held fixed even when rent falls (a deliberately conservative choice). Interest is charged on the opening balance; principal amortizes evenly down to the balloon. Chip value falls by the scenario's value-kept rate and by failures.</p>
+  </section>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p class="hint">"Conservative" means the choice that makes the loan look riskier.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Input</th><th>Default</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Loan size</td><td>$2.6B</td><td>CoreWeave press release, DDTL 5.5, Aug 10 2026</td></tr>
+        <tr><td>Loan term</td><td>5 years</td><td>Same</td></tr>
+        <tr><td>Loan B contract length</td><td>3 years</td><td>Same (contracts average ~3 years)</td></tr>
+        <tr><td>SOFR</td><td>4.02%</td><td>NY Fed daily SOFR, Dec 1 2026 (held flat)</td></tr>
+        <tr><td>Loan A spread</td><td>2.25%</td><td>CoreWeave press release, DDTL 4.0, Mar 31 2026</td></tr>
+        <tr><td>Loan B spread</td><td>5.50%</td><td>CoreWeave press release, DDTL 5.5, Aug 10 2026</td></tr>
+        <tr><td>Advance rate</td><td>70%</td><td>Wing VC analysis, Sep 2026 <em>(secondary source, weaker)</em></td></tr>
+        <tr><td>Cost per GPU</td><td>$40,000</td><td>FT, Sep 29 2026 (Barkr: 8-GPU H100 system ≈ $320K)</td></tr>
+        <tr><td>Failure rate</td><td>9% / year</td><td>WSJ, Aug 18 2026 (Meta Llama 3 report)</td></tr>
+        <tr><td>Contract rental rate</td><td>$2.35 / GPU-hr</td><td>SemiAnalysis H100 1-year index, Mar 2026</td></tr>
+        <tr><td>Re-rent utilization</td><td>80%</td><td>Assumption: no public source</td></tr>
+        <tr><td>Operating cost ratio</td><td>32.3% of revenue</td><td>CoreWeave Q3 2026 cost of revenue (to confirm in 10-Q)</td></tr>
+        <tr><td>Balloon at maturity</td><td>20%</td><td>Assumption: DDTL 5.5 schedule not public</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Scenarios</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Scenario</th><th>Value kept each year</th><th>Rent after contracts end</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Bull</td><td>100%</td><td>$2.35</td><td>FT/Barkr: 2022 H100 system worth about what it cost</td></tr>
+        <tr><td>Base</td><td>0.45<sup>1/2.5</sup> ≈ 72.7%</td><td>$1.70</td><td>WSJ/Silicon Data: ~45% of new in third year; SemiAnalysis 2025 low</td></tr>
+        <tr><td>Bear</td><td>67.2%</td><td>$1.29</td><td>FT/Barkr "supply catches up" path; Silicon Data A100 rent today</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Limitations</h3>
+    <ul>
+      <li>Customer default risk isn't modeled.</li>
+      <li>The loan is treated as standalone, with no parent-company support.</li>
+      <li>Failed chips aren't replaced.</li>
+      <li>The contract rental rate is an estimate.</li>
+    </ul>
+    <p class="hint"><a href="test.html">Model check</a>: confirms the defaults reproduce the published results table.</p>
+  </section>
+  <footer>Built for a Medium article by Diego Reyes. Illustrative model, not investment advice.</footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
