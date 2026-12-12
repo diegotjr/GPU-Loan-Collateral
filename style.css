@@ -36,3 +36,17 @@ ul{padding-left:20px;margin:0}
 a{color:var(--a)}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
 @media (max-width:600px){main{padding:20px 14px}section{padding:16px}.chart-wrap{height:260px}.scenarios button{padding:8px 16px}}
+.loans-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 24px}
+.li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:12px 14px;font-size:15px}
+.li.b{border-left-color:var(--b)}
+.howto ol{margin:6px 0 0;padding-left:22px}.howto li{margin:4px 0}
+.controls h2{font-size:18px;margin-bottom:12px}.controls h2.mt{margin-top:24px}
+.scenarios button{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.scenarios button small{font-weight:400;font-size:11px;opacity:.8}
+.help{font-size:13px;color:var(--ink);margin:2px 0 4px;line-height:1.4}
+.section-title{font-size:18px;margin:26px 0 10px}
+.card dt small{display:block;font-size:12px;color:var(--muted);opacity:.9;line-height:1.35}
+.card dt{color:var(--ink)}
+.card dl{gap:10px 12px;align-items:start}
+.method ul li{margin:6px 0}
+.slider label{gap:10px}.slider output{white-space:nowrap}
