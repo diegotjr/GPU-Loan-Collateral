@@ -1,6 +1,6 @@
 (function () {
   const C = { navy: '#0b2545', debt: '#8a96a8', accent: '#a4343a', accentBg: 'rgba(164,52,58,0.16)', grid: '#e6e9ee', gray: '#5f6b7a' };
-  Chart.defaults.font.family = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  Chart.defaults.font.family = '"Times New Roman", Times, serif';
   Chart.defaults.color = C.gray;
   const NAMES = { bull: 'Bull', base: 'Base', bear: 'Bear' };
   const fm = v => '$' + Math.round(v / 1e6).toLocaleString('en-US');

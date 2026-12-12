@@ -1,14 +1,14 @@
 :root{--navy:#0b2545;--navy2:#3a5a80;--gray:#5f6b7a;--lgray:#d9dde3;--xlgray:#f2f4f7;--ink:#1a1f29;--accent:#a4343a;--accentbg:rgba(164,52,58,.16)}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Times New Roman",Times,serif}
 .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 .masthead{background:var(--navy);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .masthead .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
 .masthead span:last-child{color:#b9c4d3}
 header{padding:34px 0 8px;border-bottom:1px solid var(--lgray)}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--navy);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 14px}
+h1{font-family:"Times New Roman",Times,serif;font-weight:400;color:var(--navy);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 14px}
 .lede{font-size:17px;margin:0 0 22px;color:#2a3140}
-h2{font-family:Georgia,serif;font-weight:400;color:var(--navy);font-size:24px;margin:0 0 10px}
+h2{font-family:"Times New Roman",Times,serif;font-weight:400;color:var(--navy);font-size:24px;margin:0 0 10px}
 h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin:22px 0 8px}
 .kicker{font-family:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
 .keypoints{background:var(--xlgray);border-left:3px solid var(--navy);padding:16px 20px;margin:26px 0}
@@ -44,7 +44,7 @@ a{color:var(--navy2)}
 table.fin td.r{white-space:nowrap}
 @media (max-width:700px){table.fin{font-size:13px}table.fin td,table.fin th{padding:6px 5px}}
 details{border-top:3px solid var(--navy);padding-top:10px}
-details summary{cursor:pointer;font-family:Georgia,serif;font-size:22px;color:var(--navy);list-style:none}
+details summary{cursor:pointer;font-family:"Times New Roman",Times,serif;font-size:22px;color:var(--navy);list-style:none}
 details summary::-webkit-details-marker{display:none}
 details summary::before{content:"+ ";color:var(--navy2)}
 details[open] summary::before{content:"− "}
