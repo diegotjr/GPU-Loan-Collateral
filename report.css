@@ -50,3 +50,6 @@ details summary::before{content:"+ ";color:var(--navy2)}
 details[open] summary::before{content:"− "}
 details[open] summary{margin-bottom:10px}
 .small{font-size:13px;color:var(--gray)}
+.stamp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy2);margin:0 0 10px}
+.fix{background:var(--xlgray);border-left:3px solid var(--accent);padding:10px 14px;margin:12px 0 4px;font-size:14px;line-height:1.55}
+.fixnote{color:var(--gray);font-size:12px}
