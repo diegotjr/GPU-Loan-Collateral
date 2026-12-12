@@ -3,7 +3,6 @@
 An interactive page that asks: a lender finances ~93,000 Nvidia H100 chips, and the borrower repays by renting them out. Can it pay, and if not, are the chips worth enough to cover what's owed?
 
 - **Main page (report-style exhibits):** https://diegotjr.github.io/gpu-loan-stress-tester/
-- **Full interactive model with sliders:** https://diegotjr.github.io/gpu-loan-stress-tester/model.html
 - **One-chart version ("the race"):** https://diegotjr.github.io/gpu-loan-stress-tester/race.html
 - **Medium article:** _link to be added_
 
@@ -55,7 +54,7 @@ The logic lives in `model.js`. `app.js` drives the page; charts use Chart.js fro
 | Failure rate | 9% / year | WSJ, Aug 18 2026 (Meta Llama 3 report) |
 | Contract rental rate | $2.35 / GPU-hr | SemiAnalysis H100 1-year index, Mar 2026 |
 | Re-rent utilization | 80% | Assumption: no public source |
-| Operating cost ratio | 32.3% of revenue | CoreWeave Q3 2026 cost of revenue (to confirm in 10-Q) |
+| Operating cost ratio | 32.3% of contract rent | CoreWeave Q3 2026 cost of revenue (to confirm in 10-Q) |
 | Balloon at maturity | 20% | Assumption: DDTL 5.5 schedule not public |
 
 | Scenario | Value kept each year | Rent after contracts end | Basis |
