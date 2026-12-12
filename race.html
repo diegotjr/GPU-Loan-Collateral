@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The race: chip value vs. the loan</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">The race</p>
+    <h1>Are the chips worth more than the loan?</h1>
+    <p class="lede">A lender loans $2.6 billion to buy about 93,000 AI chips. If the borrower stops paying, the lender takes the chips and sells them. That only works if the chips are worth more than what's still owed. Every year the loan shrinks as it's paid down, but the chips lose value too. This chart is a race between the two.</p>
+  </header>
+
+  <section>
+    <div class="scenarios" role="group" aria-label="Scenario">
+      <button data-s="bull">Bull<small>Good case</small></button>
+      <button data-s="base" class="active">Base<small>Middle case</small></button>
+      <button data-s="bear">Bear<small>Bad case</small></button>
+    </div>
+    <p class="scen-note" id="scenNote"></p>
+    <p class="takeaway" id="takeaway"></p>
+    <div class="chart-wrap tall"><canvas id="raceChart"></canvas></div>
+    <p class="hint caption">Blue: what the chips could be sold for. Orange: what's still owed on the loan. <span class="swatch"></span> Red shading: the chips are worth less than the loan, so the lender would lose money if the borrower stopped paying then.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="method">
+    <h2>Where these numbers come from</h2>
+    <p>The same model as the <a href="index.html">full stress tester</a>, at its starting values. The lender lends 70 cents per $1 of chips, chips cost $40,000 each, 9% break each year and aren't replaced, and the loan is paid down evenly with 20% due at the end. The only thing that changes between cases is how fast chips lose value: not at all (good), about 27% a year (middle) or about 33% a year (bad). Sources are listed on the <a href="index.html#sources">main page</a>.</p>
+  </section>
+  <p class="back"><a href="index.html">→ Try your own assumptions in the full stress tester</a></p>
+  <footer>Built for a Medium article by Diego Reyes. Illustrative model, not investment advice.</footer>
+</main>
+<script src="model.js"></script>
+<script src="race.js"></script>
+</body>
+</html>

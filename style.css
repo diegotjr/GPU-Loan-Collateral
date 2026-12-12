@@ -50,3 +50,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
 .card dl{gap:10px 12px;align-items:start}
 .method ul li{margin:6px 0}
 .slider label{gap:10px}.slider output{white-space:nowrap}
+.takeaway{font-size:18px;line-height:1.45;margin:14px 0 10px}
+.chart-wrap.tall{height:380px}
+.caption{margin-top:12px}
+.swatch{display:inline-block;width:12px;height:12px;background:rgba(179,38,30,.3);border-radius:2px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--bg);border-radius:10px;padding:12px 14px}
+.stat .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.back{text-align:center;font-weight:600}
+.race-link{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:12px 14px;margin:0 0 18px;text-decoration:none;color:var(--ink)}
+.race-link strong{color:var(--bad)}
+@media (max-width:600px){.chart-wrap.tall{height:300px}.takeaway{font-size:16px}}
