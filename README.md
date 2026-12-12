@@ -2,7 +2,8 @@
 
 An interactive page that asks: a lender finances ~93,000 Nvidia H100 chips, and the borrower repays by renting them out. Can it pay, and if not, are the chips worth enough to cover what's owed?
 
-- **Live page:** https://diegotjr.github.io/gpu-loan-stress-tester/
+- **Main page (report-style exhibits):** https://diegotjr.github.io/gpu-loan-stress-tester/
+- **Full interactive model with sliders:** https://diegotjr.github.io/gpu-loan-stress-tester/model.html
 - **One-chart version ("the race"):** https://diegotjr.github.io/gpu-loan-stress-tester/race.html
 - **Medium article:** _link to be added_
 

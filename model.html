@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU-Backed Loan Stress Tester</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow"><a href="index.html">← Main page</a> · Full interactive model</p>
+    <h1>Can a loan backed by AI chips be paid back?</h1>
+    <p class="lede">A lender loans a company $2.6 billion to buy about <span id="fleetText">93,000</span> Nvidia H100 chips, the hardware that runs AI. The company pays the loan back by renting the chips out by the hour. If the rent isn't enough, the lender can take the chips and sell them. So there are two questions: <strong>does the rent cover the loan payments</strong>, and if it doesn't, <strong>are the chips worth enough to get the lender's money back?</strong></p>
+    <p class="lede">We compare two loans that are the same size and length (5 years). The only difference is how long the company has customers locked in:</p>
+    <div class="loans-intro">
+      <div class="li a"><strong>Loan A: customers for all 5 years.</strong> Rent is guaranteed the whole time, so the loan is safer and the interest rate is lower.</div>
+      <div class="li b"><strong>Loan B: customers for the first 3 years only.</strong> After that, the company has to find new renters at whatever price the market pays. That's riskier, so the interest rate is higher.</div>
+    </div>
+  </header>
+
+  <a class="race-link" href="race.html"><strong>Short on time?</strong> See the one-chart version: the race between what the chips are worth and what's owed →</a>
+
+  <section class="howto">
+    <h2>How to use this page</h2>
+    <ol>
+      <li><strong>Pick a scenario.</strong> Each one is a different guess about what happens to chip prices and rents over the next five years.</li>
+      <li><strong>Move the sliders</strong> to try your own assumptions. Everything below updates instantly.</li>
+      <li><strong>Read the results.</strong> Green numbers mean the loan is fine. Red numbers mean trouble.</li>
+    </ol>
+  </section>
+
+  <section class="controls" aria-label="Assumptions">
+    <h2>1. Pick a scenario</h2>
+    <div class="scenarios" role="group" aria-label="Scenario">
+      <button data-s="bull">Bull<small>Good case</small></button>
+      <button data-s="base" class="active">Base<small>Middle case</small></button>
+      <button data-s="bear">Bear<small>Bad case</small></button>
+    </div>
+    <p class="scen-note" id="scenNote"></p>
+    <h2 class="mt">2. Change the assumptions</h2>
+    <div class="sliders" id="sliders"></div>
+    <button class="reset" id="reset">Put the sliders back to the starting values</button>
+  </section>
+
+  <h2 class="section-title">3. Results</h2>
+  <section class="cards" id="cards" aria-label="Results"></section>
+
+  <section class="chart-box">
+    <h2>Does the rent cover the loan payment?</h2>
+    <p class="hint">Each point is one quarter (three months). The line shows how many dollars of rental profit the company has for every $1 it owes that quarter. Above the red dashed line (1.0) it can pay. Below it, it comes up short. Bankers call this number the <em>debt service coverage ratio</em>, or DSCR.</p>
+    <div class="chart-wrap"><canvas id="dscrChart"></canvas></div>
+  </section>
+
+  <section class="chart-box">
+    <h2>If the company stops paying, are the chips worth enough?</h2>
+    <p class="hint">The blue area is what the chips could be sold for. The orange line is what's still owed on the loan. When orange is above blue, selling every chip wouldn't pay the lender back. The gap is the lender's loss. Both loans pay down at the same pace, so this chart is the same for both.</p>
+    <div class="chart-wrap"><canvas id="ltvChart"></canvas></div>
+  </section>
+
+  <section class="method">
+    <h2>How the math works</h2>
+    <ul>
+      <li><strong>How many chips:</strong> the lender lends 70 cents per $1 of chips, so $2.6B buys about $3.7B of chips. At $40,000 per chip, that's about 93,000 chips.</li>
+      <li><strong>Money coming in:</strong> each working chip earns rent for 2,190 hours a quarter (every hour of the day). While contracts last, rent is $2.35 an hour and every chip is rented. After contracts end, rent drops to the scenario's price and only some chips find renters.</li>
+      <li><strong>Running costs:</strong> power, staff and data centers cost about 32% of the $2.35 contract rent per chip-hour. We keep that cost the same even when rent falls, which is the cautious choice.</li>
+      <li><strong>Loan payments:</strong> each quarter the company pays interest plus an equal slice of the loan. The last 20% (the "balloon") is due in one lump sum at the end.</li>
+      <li><strong>Chip value:</strong> chips lose value each year as newer chips come out, and some break and are never replaced.</li>
+    </ul>
+  </section>
+
+  <section class="sources" id="sources">
+    <h2>Where the numbers come from</h2>
+    <p class="hint">Every starting value is backed by a public source or marked as our own assumption. When we had to guess, we picked the guess that makes the loan look riskier.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>What</th><th>Starting value</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Loan size</td><td>$2.6B</td><td>CoreWeave press release, DDTL 5.5, Aug 10 2026</td></tr>
+        <tr><td>Loan term</td><td>5 years</td><td>Same</td></tr>
+        <tr><td>Loan B contract length</td><td>3 years</td><td>Same (contracts average ~3 years)</td></tr>
+        <tr><td>SOFR</td><td>4.02%</td><td>NY Fed daily SOFR, Dec 1 2026 (held flat)</td></tr>
+        <tr><td>Loan A spread</td><td>2.25%</td><td>CoreWeave press release, DDTL 4.0, Mar 31 2026</td></tr>
+        <tr><td>Loan B spread</td><td>5.50%</td><td>CoreWeave press release, DDTL 5.5, Aug 10 2026</td></tr>
+        <tr><td>Advance rate</td><td>70%</td><td>Wing VC analysis, Sep 2026 <em>(secondary source, weaker)</em></td></tr>
+        <tr><td>Cost per GPU</td><td>$40,000</td><td>FT, Sep 29 2026 (Barkr: 8-GPU H100 system ≈ $320K)</td></tr>
+        <tr><td>Failure rate</td><td>9% / year</td><td>WSJ, Aug 18 2026 (Meta Llama 3 report)</td></tr>
+        <tr><td>Contract rental rate</td><td>$2.35 / GPU-hr</td><td>SemiAnalysis H100 1-year index, Mar 2026</td></tr>
+        <tr><td>Re-rent utilization</td><td>80%</td><td>Assumption: no public source</td></tr>
+        <tr><td>Operating cost ratio</td><td>32.3% of revenue</td><td>CoreWeave Q3 2026 cost of revenue (to confirm in 10-Q)</td></tr>
+        <tr><td>Balloon at maturity</td><td>20%</td><td>Assumption: DDTL 5.5 schedule not public</td></tr>
+      </tbody>
+    </table></div>
+    <h3>The three scenarios</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Scenario</th><th>Chip value kept each year</th><th>Rent after contracts end (per hour)</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Bull</td><td>100%</td><td>$2.35</td><td>FT/Barkr: 2022 H100 system worth about what it cost</td></tr>
+        <tr><td>Base</td><td>0.45<sup>1/2.5</sup> ≈ 72.7%</td><td>$1.70</td><td>WSJ/Silicon Data: ~45% of new in third year; SemiAnalysis 2025 low</td></tr>
+        <tr><td>Bear</td><td>67.2%</td><td>$1.29</td><td>FT/Barkr "supply catches up" path; Silicon Data A100 rent today</td></tr>
+      </tbody>
+    </table></div>
+    <h3>What this model leaves out</h3>
+    <ul>
+      <li>It assumes the renters always pay. A customer going bust isn't modeled.</li>
+      <li>The loan stands on its own. We assume no parent company steps in to help.</li>
+      <li>Chips that break aren't replaced.</li>
+      <li>The $2.35 contract rent is an estimate, since real contract prices aren't public.</li>
+    </ul>
+    <p class="hint"><a href="test.html">Model check</a>: confirms the starting values reproduce the results in the article.</p>
+  </section>
+  <footer>Built for a Medium article by Diego Reyes. Illustrative model, not investment advice.</footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
