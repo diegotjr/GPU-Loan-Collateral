@@ -39,7 +39,7 @@ The logic lives in `model.js`. `app.js` drives the page; charts use Chart.js fro
 
 ## Sources
 
-"Conservative" means the choice that makes the loan look riskier.
+Every starting value is backed by a public source or marked as an assumption. Where we had to estimate, we chose cautious values, and the Bull case shows the upside.
 
 | Input | Default | Source |
 |---|---|---|
