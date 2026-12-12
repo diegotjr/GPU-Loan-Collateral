@@ -30,48 +30,33 @@
       <button data-s="bull">Bull</button><button data-s="base" class="active">Base</button><button data-s="bear">Bear</button>
     </div>
     <div class="chart-wrap big"><canvas id="ex1"></canvas></div>
-    <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Note:</strong> Shaded area marks quarters in which collateral value is below the loan balance (lender shortfall in a default). <span id="ex1note"></span><br><strong>Source:</strong> Author's model; inputs per sources table below.</p>
+    <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Note:</strong> Shaded area marks quarters in which collateral value is below the loan balance (lender shortfall in a default). <span id="ex1note"></span><br><strong>Source:</strong> Author's model; see Sources and assumptions below.</p>
   </figure>
 
   <figure class="exhibit">
     <figcaption>
       <span class="exno">Exhibit 2</span>
-      <span class="extitle">Collateral coverage across scenarios</span>
-      <span class="exsub">Quarterly, $ in millions; identical scale across panels</span>
-    </figcaption>
-    <div class="multiples">
-      <div><h3>Bull</h3><p class="panel-sub">Value kept: 100% / yr</p><div class="chart-wrap small"><canvas id="m_bull"></canvas></div></div>
-      <div><h3>Base</h3><p class="panel-sub">Value kept: 72.7% / yr</p><div class="chart-wrap small"><canvas id="m_base"></canvas></div></div>
-      <div><h3>Bear</h3><p class="panel-sub">Value kept: 67.2% / yr</p><div class="chart-wrap small"><canvas id="m_bear"></canvas></div></div>
-    </div>
-    <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Source:</strong> Author's model; inputs per sources table below.</p>
-  </figure>
-
-  <figure class="exhibit">
-    <figcaption>
-      <span class="exno">Exhibit 3</span>
-      <span class="extitle">Collateral coverage summary by scenario</span>
-      <span class="exsub">$ in millions unless noted</span>
+      <span class="extitle">Collateral coverage by scenario</span>
+      <span class="exsub">$ in millions</span>
     </figcaption>
     <div class="table-scroll"><table class="fin" id="ex3"></table></div>
-    <p class="source"><strong>Note:</strong> Loan-to-value = loan balance ÷ collateral value. Peak shortfall = largest gap between loan balance and collateral value in any quarter.<br><strong>Source:</strong> Author's model; inputs per sources table below.</p>
+    <p class="source"><strong>Note:</strong> Largest shortfall = biggest gap between loan balance and collateral value in any quarter.<br><strong>Source:</strong> Author's model; see Sources and assumptions below.</p>
   </figure>
 
   <section class="text">
     <h2>How the math works</h2>
     <ul class="defs">
-      <li><strong>How many chips:</strong> the lender lends 70 cents per $1 of chips, so $2.6B buys about $3.7B of chips. At $40,000 per chip, that's about 93,000 chips.</li>
-      <li><strong>Money coming in:</strong> each working chip earns rent for 2,190 hours a quarter (every hour of the day). While contracts last, rent is $2.35 an hour and every chip is rented. After contracts end, rent drops to the scenario's price and only some chips find renters.</li>
-      <li><strong>Running costs:</strong> power, staff and data centers cost about 32% of the $2.35 contract rent per chip-hour. We keep that cost the same even when rent falls, which is the cautious choice.</li>
-      <li><strong>Loan payments:</strong> each quarter the company pays interest plus an equal slice of the loan. The last 20% (the "balloon") is due in one lump sum at the end.</li>
-      <li><strong>Chip value:</strong> chips lose value each year as newer chips come out, and some break and are never replaced.</li>
+      <li><strong>Chips:</strong> the lender lends 70 cents per $1 of chips, so $2.6B buys about $3.7B of chips, or about 93,000 chips at $40,000 each.</li>
+      <li><strong>Loan:</strong> paid down in equal quarterly slices over 5 years, with the last 20% due as a lump sum at the end.</li>
+      <li><strong>Value loss:</strong> chips lose value each year as newer chips come out (the rate depends on the case), and 9% a year break and aren't replaced.</li>
     </ul>
   </section>
 
   <section class="text" id="sources">
-    <h2>Where the numbers come from</h2>
-    <p>Every starting value is backed by a public source or marked as our own assumption. Where we had to estimate, we chose cautious values, and the Bull case shows the upside.</p>
-    <div class="table-scroll"><table class="fin src">
+    <details>
+      <summary>Sources and assumptions</summary>
+      <p>Every starting value is backed by a public source or marked as our own assumption. Where we had to estimate, we chose cautious values, and the Bull case shows the upside.</p>
+      <div class="table-scroll"><table class="fin src">
       <thead><tr><th>What</th><th class="r">Starting value</th><th>Source</th></tr></thead>
       <tbody>
         <tr><td>Loan size</td><td class="r">$2.6B</td><td>CoreWeave press release, DDTL 5.5, Aug 10 2026</td></tr>
@@ -89,20 +74,13 @@
         <tr><td>Balloon at maturity</td><td class="r">20%</td><td>Assumption: DDTL 5.5 schedule not public</td></tr>
       </tbody>
     </table></div>
-    <h3>Scenarios used in the exhibits</h3>
-    <div class="table-scroll"><table class="fin src">
-      <thead><tr><th>Scenario</th><th class="r">Chip value kept each year</th><th class="r">Rent after contracts end</th><th>Basis</th></tr></thead>
-      <tbody>
-        <tr><td>Bull</td><td class="r">100%</td><td class="r">$2.35</td><td>FT/Barkr: 2022 H100 system worth about what it cost</td></tr>
-        <tr><td>Base</td><td class="r">0.45<sup>1/2.5</sup> ≈ 72.7%</td><td class="r">$1.70</td><td>WSJ/Silicon Data: ~45% of new in third year; SemiAnalysis 2025 low</td></tr>
-        <tr><td>Bear</td><td class="r">67.2%</td><td class="r">$1.29</td><td>FT/Barkr "supply catches up" path; Silicon Data A100 rent today</td></tr>
-      </tbody>
-    </table></div>
+      <p class="small">The three cases differ only in how much value the chips keep each year: Bull 100% (an older H100 system still worth about what it cost, per FT/Barkr), Base about 72.7% (worth about 45% of new by year three, per WSJ/Silicon Data) and Bear 67.2% (FT/Barkr "supply catches up" path). Not modeled: customer defaults, parent-company support, replacement of failed chips.</p>
+    </details>
   </section>
 
   <footer>
     <p><a href="test.html">Model check</a></p>
-    <p>Prepared by Diego Reyes for Medium. Illustrative analysis, not investment advice. Customer default risk is not modeled; the loan is treated as standalone; failed chips are not replaced; the contract rental rate is an estimate.</p>
+    <p>Prepared by Diego Reyes for Medium. Illustrative analysis, not investment advice.</p>
   </footer>
 </main>
 <script src="model.js"></script>

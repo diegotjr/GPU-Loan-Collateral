@@ -82,27 +82,17 @@
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b)); show(b.dataset.s);
   }));
   show('base');
-  ['bull', 'base', 'bear'].forEach(s => fill(makeChart(document.getElementById('m_' + s), s, { small: true }), s, false));
 
-  // Exhibit 3 table
-  const rows = [
-    ['Collateral value at close', s => fm(data[s].coll[0])],
-    ['Collateral value at maturity', s => fm(data[s].last.chip)],
-    ['Loan balance at maturity (balloon)', s => fm(data[s].last.endBal)],
-    ['Coverage at maturity (collateral ÷ balance)', s => (data[s].last.chip / data[s].last.endBal).toFixed(2) + 'x'],
-    ['Peak loan-to-value', s => Math.round(data[s].r.summary.maxLtv * 100) + '%'],
-    ['First quarter collateral < balance', s => data[s].first ? qName(data[s].first.q) : 'None'],
-    ['Peak shortfall', s => data[s].worst.shortfall > 0 ? fm(data[s].worst.shortfall) : '–', true],
-    ['Quarter of peak shortfall', s => data[s].worst.shortfall > 0 ? qName(data[s].worst.q) : '–'],
-  ];
-  document.getElementById('ex3').innerHTML = '<thead><tr><th></th><th class="r">Bull</th><th class="r">Base</th><th class="r">Bear</th></tr></thead><tbody>' +
-    rows.map(([l, f, hl]) => `<tr${hl ? ' class="total"' : ''}><td>${l}</td>` + ['bull', 'base', 'bear'].map(s => `<td class="r${hl && data[s].worst.shortfall > 0 ? ' neg' : ''}">${f(s)}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  // Exhibit 2 table
+  document.getElementById('ex3').innerHTML = '<thead><tr><th>Scenario</th><th class="r">Chip value at end</th><th class="r">Amount owed at end</th><th class="r">Largest shortfall</th></tr></thead><tbody>' +
+    ['bull', 'base', 'bear'].map(s => { const d = data[s], sh = d.worst.shortfall > 0;
+      return `<tr><td>${NAMES[s]}</td><td class="r">${fm(d.last.chip)}</td><td class="r">${fm(d.last.endBal)}</td><td class="r${sh ? ' neg' : ''}">${sh ? fm(d.worst.shortfall) : '$0'}</td></tr>`; }).join('') + '</tbody>';
 
   // Key findings, generated from the model
   const b = data.base, be = data.bear;
   document.getElementById('keypoints').innerHTML = [
-    `<strong>Bull case:</strong> collateral stays above the loan balance every quarter; at maturity the chips are worth ${fm(data.bull.last.chip)}M against ${fm(data.bull.last.endBal)}M owed.`,
-    `<strong>Base case:</strong> collateral falls below the balance in ${qName(b.first.q)}. At the worst point (${qName(b.worst.q)}) a default would leave the lender ${fm(b.worst.shortfall)}M short.`,
-    `<strong>Bear case:</strong> collateral falls below the balance in ${qName(be.first.q)}, with a peak shortfall of ${fm(be.worst.shortfall)}M in ${qName(be.worst.q)}.`,
+    `<strong>Bull:</strong> the chips stay worth more than the loan the whole time.`,
+    `<strong>Base:</strong> the chips fall behind in ${qName(b.first.q)}; the lender could be up to ${fm(b.worst.shortfall)}M short.`,
+    `<strong>Bear:</strong> the chips fall behind in ${qName(be.first.q)}; the lender could be up to ${fm(be.worst.shortfall)}M short.`,
   ].map(x => `<li>${x}</li>`).join('');
 })();
