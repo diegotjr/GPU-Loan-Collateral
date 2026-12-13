@@ -6,7 +6,8 @@
   };
   const when = q => `year ${Math.floor((q - 1) / 4) + 1}, quarter ${(q - 1) % 4 + 1}`;
   const usd = v => '$' + Math.round(v / 1e6).toLocaleString('en-US') + 'M';
-  const labels = ['Start'].concat(Array.from({ length: 20 }, (_, i) => (i % 4 === 3 ? `Year ${(i + 1) / 4}` : '')));
+  // Year names sit in the middle of each year; gridlines mark year boundaries (quarters 0, 4, 8, ...)
+  const labels = Array.from({ length: 21 }, (_, i) => (i % 4 === 2 ? `Year ${(i + 2) / 4}` : ''));
   const C = { a: '#2f6db5', b: '#c2571a', bad: '#b3261e', line: '#e2e2dc' };
 
   // Draws a marker at the biggest gap
@@ -37,7 +38,7 @@
       plugins: { legend: { labels: { boxWidth: 14, usePointStyle: true } },
         tooltip: { callbacks: { title: it => it[0].dataIndex === 0 ? 'Start of loan' : when(it[0].dataIndex),
           label: c => `${c.dataset.label}: $${Math.round(c.parsed.y).toLocaleString('en-US')}M` } } },
-      scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: false } },
+      scales: { x: { grid: { color: c => (c.index % 4 === 0 ? '#e3e6eb' : 'rgba(0,0,0,0)'), drawTicks: false }, ticks: { maxRotation: 0, autoSkip: false } },
         y: { beginAtZero: true, grid: { color: C.line }, ticks: { callback: v => '$' + (v / 1000).toFixed(1) + 'B' } } } },
   });
 
