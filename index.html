@@ -13,7 +13,7 @@
   <header>
     <p class="stamp">Data as of Dec 2026</p>
     <h1>Can a loan backed by AI chips be paid back?</h1>
-    <p class="lede">A lender loans a company $2.6 billion to buy about 93,000 Nvidia H100 chips, the hardware that runs AI. The company pays the loan back by renting the chips out by the hour. If the rent isn't enough, the lender can take the chips and sell them. So there are two questions: does the rent cover the loan payments, and if it doesn't, are the chips worth enough to get the lender's money back?</p>
+    <p class="lede">A lender loans a company $2.6 billion backed by about 93,000 Nvidia H100 chips, the hardware that runs AI. The company pays the loan back by renting the chips out by the hour. If the rent isn't enough, the lender can take the chips and sell them. So there are two questions: does the rent cover the loan payments, and if it doesn't, are the chips worth enough to get the lender's money back?</p>
   </header>
 
   <section class="keypoints">
@@ -31,7 +31,7 @@
       <button data-s="bull">Bull</button><button data-s="base" class="active">Base</button><button data-s="bear">Bear</button>
     </div>
     <div class="chart-wrap big"><canvas id="ex1"></canvas></div>
-    <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Note:</strong> Shaded area marks quarters in which collateral value is below the loan balance (lender shortfall in a default). <span id="ex1note"></span><br><strong>Source:</strong> Author's model; see Sources and assumptions below.</p>
+    <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Note:</strong> Shaded area marks quarters in which collateral value is below the loan balance (lender shortfall in a default). <span id="ex1note"></span></p>
   </figure>
 
   <figure class="exhibit">
@@ -42,13 +42,13 @@
     </figcaption>
     <div class="table-scroll"><table class="fin" id="ex3"></table></div>
     <p class="fix" id="fix"></p>
-    <p class="source"><strong>Note:</strong> Largest shortfall = biggest gap between loan balance and collateral value in any quarter.<br><strong>Source:</strong> Author's model; see Sources and assumptions below.</p>
+    <p class="source"><strong>Note:</strong> Largest shortfall = biggest gap between loan balance and collateral value in any quarter.</p>
   </figure>
 
   <section class="text">
     <h2>How the math works</h2>
     <ul class="defs">
-      <li><strong>Chips:</strong> the lender lends 70 cents per $1 of chips, so $2.6B buys about $3.7B of chips, or about 93,000 chips at $40,000 each.</li>
+      <li><strong>Chips:</strong> the lender lends 70 cents per $1 of chips, so the $2.6B loan is backed by about $3.7B of chips (the borrower covers the other 30%), or about 93,000 chips at $40,000 each.</li>
       <li><strong>Loan:</strong> paid down in equal quarterly slices over 5 years, with the last 20% due as a lump sum at the end.</li>
       <li><strong>Value loss:</strong> chips lose value each year as newer chips come out (the rate depends on the case), and 9% a year break and aren't replaced.</li>
     </ul>
@@ -76,7 +76,7 @@
         <tr><td>Balloon at maturity</td><td class="r">20%</td><td>Assumption: DDTL 5.5 schedule not public</td></tr>
       </tbody>
     </table></div>
-      <p class="small">The three cases differ only in how much value the chips keep each year: Bull 100% (an older H100 system still worth about what it cost, per FT/Barkr), Base about 72.7% (worth about 45% of new by year three, per WSJ/Silicon Data) and Bear 67.2% (FT/Barkr "supply catches up" path). Not modeled: customer defaults, parent-company support, replacement of failed chips.</p>
+      <p class="small">The three cases differ only in how much value the chips keep each year: Bull 100% (an older H100 system still worth about what it cost, per FT/Barkr), Base about 72.7% (worth about 45% of new two and a half years in, per WSJ/Silicon Data) and Bear 67.2% (FT/Barkr "supply catches up" path). Not modeled: customer defaults, parent-company support, replacement of failed chips, or the costs and discounts of selling chips in a hurry, so a real recovery could come in below the chip values shown.</p>
     </details>
   </section>
 

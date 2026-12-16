@@ -104,7 +104,7 @@
   }
   const p1 = v => (Math.floor(v * 1000) / 10).toFixed(1) + '%', c = v => Math.floor(v * 100) + ' cents';
   document.getElementById('fix').innerHTML = `<strong>What would fix it:</strong> for the Base case to show no shortfall, the lender would need to lend no more than ${c(brk.base.adv)} per $1 of chips (instead of 70), or the chips would need to keep at least ${p1(Math.ceil(brk.base.kept * 1000) / 1000)} of their value each year (instead of ${(SCENARIOS.base.valueKept * 100).toFixed(1)}%). The Bear case would need ${c(brk.bear.adv)} or less, or the same ${p1(Math.ceil(brk.bear.kept * 1000) / 1000)} value retention. ` +
-    (brk.base.balloon !== null ? `A smaller lump sum alone barely helps: Base breaks even only with a balloon of about ${Math.round(brk.base.balloon * 100)}%, and ` : 'A smaller lump sum alone doesn\'t help: ') +
+    (brk.base.balloon !== null ? `A smaller lump sum helps, but on its own it only closes the gap if cut to almost nothing: Base breaks even only with a balloon of about ${Math.round(brk.base.balloon * 100)}%, and ` : 'A smaller lump sum alone doesn\'t help: ') +
     (brk.bear.balloon === null ? 'Bear stays short even with no balloon at all.' : `Bear needs about ${Math.round(brk.bear.balloon * 100)}%.`) +
     ` <span class="fixnote">Each change on its own, with everything else at the starting values.</span>`;
 
