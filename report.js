@@ -8,13 +8,14 @@
   // Year names sit in the middle of each year; gridlines mark year boundaries (quarters 0, 4, 8, ...)
   const labels = Array.from({ length: 21 }, (_, i) => (i % 4 === 2 ? `Yr ${(i + 2) / 4}` : ''));
 
-  const data = {};
-  for (const s of ['bull', 'base', 'bear']) {
-    const r = runLoan(DEFAULTS, LOANS.A, SCENARIOS[s]);
-    const coll = [r.chip0].concat(r.rows.map(x => x.chip)), debt = [DEFAULTS.loanSize].concat(r.rows.map(x => x.endBal));
+  function compute(inp, sc) {
+    const r = runLoan(inp, LOANS.A, sc);
+    const coll = [r.chip0].concat(r.rows.map(x => x.chip)), debt = [inp.loanSize].concat(r.rows.map(x => x.endBal));
     const worst = r.rows.reduce((a, b) => (b.shortfall > a.shortfall ? b : a));
-    data[s] = { r, coll, debt, worst, first: r.rows.find(x => x.shortfall > 0), last: r.rows[r.rows.length - 1] };
+    return { r, coll, debt, worst, first: r.rows.find(x => x.shortfall > 0), last: r.rows[r.rows.length - 1] };
   }
+  const data = {};
+  for (const s of ['bull', 'base', 'bear']) data[s] = compute(DEFAULTS, SCENARIOS[s]);
 
   // Direct labels at the right end of each line, plus optional peak-shortfall bracket
   const endLabels = { id: 'endLabels', afterDatasetsDraw(chart, _, opts) {
@@ -62,8 +63,10 @@
           y: { min: 0, max: 4000, border: { display: false }, grid: { color: C.grid, drawTicks: false },
             ticks: { stepSize: small ? 1000 : 500, padding: 6, font: { size: small ? 10 : 12 }, callback: v => '$' + v.toLocaleString('en-US') } } } } });
   }
-  function fill(chart, s, gap) {
-    const d = data[s];
+  function fill(chart, d, gap) {
+    const top = Math.max(...d.coll, ...d.debt) / 1e6;
+    chart.options.scales.y.max = top > 4000 ? Math.ceil(top / 1000) * 1000 : 4000;
+    chart.options.scales.y.ticks.stepSize = top > 4000 ? 1000 : chart.$step || (chart.$step = chart.options.scales.y.ticks.stepSize);
     chart.data.datasets[0].data = d.coll.map(v => v / 1e6);
     chart.data.datasets[1].data = d.debt.map(v => v / 1e6);
     chart.$gap = gap && d.worst.shortfall > 0 ? { i: d.worst.q, debt: d.worst.endBal / 1e6, coll: d.worst.chip / 1e6, short: d.worst.shortfall } : null;
@@ -71,18 +74,46 @@
   }
 
   const ex1 = makeChart(document.getElementById('ex1'), 'base', {});
-  function show(s) {
-    fill(ex1, s, true);
-    const d = data[s];
-    document.getElementById('ex1sub').textContent = `${NAMES[s]} case · quarterly, $ in millions`;
-    document.getElementById('ex1note').textContent = d.first
-      ? `In the ${NAMES[s]} case, collateral falls below the loan balance in ${qName(d.first.q)} and remains below through maturity.`
-      : `In the ${NAMES[s]} case, collateral exceeds the loan balance in every quarter.`;
+
+  // Sliders: what-if inputs on top of the selected case. Value kept follows the case until it is moved.
+  const pctTxt = (v, dp) => (v * 100).toFixed(dp) + '%';
+  const SL = {
+    adv: { el: document.getElementById('sl-adv'), out: document.getElementById('sl-adv-v'), fmt: v => Math.round(v * 100) + ' cents' },
+    kept: { el: document.getElementById('sl-kept'), out: document.getElementById('sl-kept-v'), fmt: v => pctTxt(v, 1) },
+    balloon: { el: document.getElementById('sl-balloon'), out: document.getElementById('sl-balloon-v'), fmt: v => pctTxt(v, 0) },
+  };
+  let cur = 'base', st;
+  function setSliders() {
+    for (const k in SL) { SL[k].el.value = st[k]; SL[k].out.textContent = SL[k].fmt(st[k]); }
   }
+  function resetState(keepLoanTerms) {
+    st = { adv: keepLoanTerms ? st.adv : DEFAULTS.advanceRate, balloon: keepLoanTerms ? st.balloon : DEFAULTS.balloon, kept: SCENARIOS[cur].valueKept };
+    setSliders();
+  }
+  function isDefault() {
+    return st.adv === DEFAULTS.advanceRate && st.balloon === DEFAULTS.balloon && st.kept === SCENARIOS[cur].valueKept;
+  }
+  function show() {
+    const s = cur, d = isDefault() ? data[s] : compute({ ...DEFAULTS, advanceRate: st.adv, balloon: st.balloon }, { ...SCENARIOS[s], valueKept: st.kept });
+    fill(ex1, d, true);
+    const tag = isDefault() ? `${NAMES[s]} case` : `${NAMES[s]} case, adjusted`;
+    document.getElementById('ex1sub').textContent = `${tag} · quarterly, $ in millions`;
+    const stays = d.first && d.r.rows.slice(d.first.q - 1).every(x => x.shortfall > 0);
+    document.getElementById('ex1note').textContent = !d.first
+      ? `In the ${tag}, collateral exceeds the loan balance in every quarter.`
+      : `In the ${tag}, collateral falls below the loan balance in ${qName(d.first.q)}${stays ? ' and remains below through maturity' : ''}.`;
+    const sh = d.worst.shortfall > 0;
+    document.getElementById('whatif-out').innerHTML = sh
+      ? `Largest shortfall: <strong class="neg">${fm(d.worst.shortfall)}M</strong> (${qName(d.worst.q)})<span class="sep"> · </span>Chips worth at end: ${fm(d.last.chip)}M vs. ${fm(d.last.endBal)}M owed`
+      : `Largest shortfall: <strong>$0</strong>, the chips cover the loan every quarter<span class="sep"> · </span>Chips worth at end: ${fm(d.last.chip)}M vs. ${fm(d.last.endBal)}M owed`;
+    document.getElementById('whatif-reset').disabled = isDefault();
+  }
+  for (const k in SL) SL[k].el.addEventListener('input', () => { st[k] = +SL[k].el.value; SL[k].out.textContent = SL[k].fmt(st[k]); show(); });
+  document.getElementById('whatif-reset').addEventListener('click', () => { resetState(false); show(); });
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b)); show(b.dataset.s);
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b)); cur = b.dataset.s; resetState(!!st); show();
   }));
-  show('base');
+  resetState(false); show();
 
   // Exhibit 2 table
   document.getElementById('ex3').innerHTML = '<thead><tr><th>Scenario</th><th class="r">Chip value at end</th><th class="r">Amount owed at end</th><th class="r">Largest shortfall</th></tr></thead><tbody>' +

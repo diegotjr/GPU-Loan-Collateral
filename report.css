@@ -53,3 +53,16 @@ details[open] summary{margin-bottom:10px}
 .stamp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy2);margin:0 0 10px}
 .fix{background:var(--xlgray);border-left:3px solid var(--accent);padding:10px 14px;margin:12px 0 4px;font-size:14px;line-height:1.55}
 .fixnote{color:var(--gray);font-size:12px}
+
+.whatif{border:1px solid var(--lgray);background:var(--xlgray);padding:10px 14px 8px;margin:10px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px}
+.whatif-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.whatif-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy2)}
+#whatif-reset{font:inherit;font-size:12px;font-weight:600;padding:3px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+#whatif-reset:disabled{border-color:var(--lgray);color:#a3abb6;cursor:default}
+.sl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink)}
+.sl output{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.sl input{width:100%;margin:4px 0 2px;accent-color:var(--navy)}
+.whatif-out{grid-column:1/-1;margin:4px 0 0;padding-top:6px;border-top:1px solid var(--lgray);font-size:13px;font-variant-numeric:tabular-nums}
+.whatif-out .neg{color:var(--accent)}
+@media (max-width:700px){.whatif{grid-template-columns:1fr;gap:6px}.sl input{height:28px}}
+@media (max-width:700px){.whatif-out .sep{display:block;height:0;overflow:hidden}}

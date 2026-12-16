@@ -31,6 +31,16 @@
       <button data-s="bull">Bull</button><button data-s="base" class="active">Base</button><button data-s="bear">Bear</button>
     </div>
     <div class="chart-wrap big"><canvas id="ex1"></canvas></div>
+    <div class="whatif" role="group" aria-label="Try different loan terms">
+      <div class="whatif-head"><span class="whatif-title">Try it yourself</span><button type="button" id="whatif-reset">Reset</button></div>
+      <label class="sl"><span class="sl-name">Lender lends per $1 of chips</span><output id="sl-adv-v"></output>
+        <input type="range" id="sl-adv" min="0.4" max="0.9" step="0.01"></label>
+      <label class="sl"><span class="sl-name">Value the chips keep each year</span><output id="sl-kept-v"></output>
+        <input type="range" id="sl-kept" min="0.5" max="1" step="0.001"></label>
+      <label class="sl"><span class="sl-name">Lump sum due at the end</span><output id="sl-balloon-v"></output>
+        <input type="range" id="sl-balloon" min="0" max="0.5" step="0.01"></label>
+      <p class="whatif-out" id="whatif-out" aria-live="polite"></p>
+    </div>
     <p class="source"><span class="key"><i class="k-coll"></i>Collateral value</span><span class="key"><i class="k-debt"></i>Loan balance</span><span class="key"><i class="k-gap"></i>Shortfall</span><br><strong>Note:</strong> Shaded area marks quarters in which collateral value is below the loan balance (lender shortfall in a default). <span id="ex1note"></span></p>
   </figure>
 
