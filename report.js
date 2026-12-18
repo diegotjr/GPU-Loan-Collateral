@@ -59,7 +59,7 @@
           tooltip: { backgroundColor: '#fff', borderColor: C.grid, borderWidth: 1, titleColor: C.navy, bodyColor: '#1a1f29',
             callbacks: { title: it => it[0].dataIndex === 0 ? 'At close' : qName(it[0].dataIndex), label: c => `${c.dataset.label}: ${fm(c.parsed.y * 1e6)}M` } } },
         scales: {
-          x: { grid: { color: c => (c.index % 4 === 0 ? '#e3e6eb' : 'rgba(0,0,0,0)'), drawTicks: false }, border: { color: '#9aa3af' }, ticks: { maxRotation: 0, autoSkip: false, font: { size: small ? 10 : 12 } } },
+          x: { grid: { color: c => (c.index % 4 === 0 ? '#e3e6eb' : 'rgba(0,0,0,0)'), drawTicks: false }, border: { color: C.navy }, ticks: { maxRotation: 0, autoSkip: false, font: { size: small ? 10 : 12 } } },
           y: { min: 0, max: 4000, border: { display: false }, grid: { color: C.grid, drawTicks: false },
             ticks: { stepSize: small ? 1000 : 500, padding: 6, font: { size: small ? 10 : 12 }, callback: v => '$' + v.toLocaleString('en-US') } } } } });
   }
