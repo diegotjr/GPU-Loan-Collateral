@@ -1,7 +1,7 @@
 (function () {
   const C = { navy: '#0b2545', debt: '#8a96a8', accent: '#a4343a', accentBg: 'rgba(164,52,58,0.16)', grid: '#e6e9ee', gray: '#5f6b7a' };
   Chart.defaults.font.family = '"Times New Roman", Times, serif';
-  Chart.defaults.color = C.gray;
+  Chart.defaults.color = '#000';
   const NAMES = { bull: 'Bull', base: 'Base', bear: 'Bear' };
   const fm = v => '$' + Math.round(v / 1e6).toLocaleString('en-US');
   const qName = q => `Q${(q - 1) % 4 + 1} Yr ${Math.floor((q - 1) / 4) + 1}`;
@@ -28,7 +28,7 @@
     });
     if (pts.length === 2 && Math.abs(pts[0].y - pts[1].y) < 30) { const mid = (pts[0].y + pts[1].y) / 2, up = pts[0].y < pts[1].y ? 0 : 1; pts[up].y = mid - 15; pts[1 - up].y = mid + 15; }
     pts.forEach(p => {
-      ctx.fillStyle = p.color; ctx.textAlign = 'left';
+      ctx.fillStyle = '#000'; ctx.textAlign = 'left';
       ctx.fillText(opts.compact ? fm(p.val * 1e6) : `${p.text}  ${fm(p.val * 1e6)}`, chartArea.right + 8, p.y);
     });
     const g = chart.$gap;
@@ -39,7 +39,7 @@
       const t1 = `Peak shortfall ${fm(g.short)}`, t2 = qName(g.i);
       ctx.font = `700 12px ${Chart.defaults.font.family}`; const w = Math.max(ctx.measureText(t1).width, 70) + 10;
       ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fillRect(x - w / 2, y1 - 44, w, 32);
-      ctx.fillStyle = C.accent; ctx.textAlign = 'center'; ctx.fillText(t1, x, y1 - 35);
+      ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.fillText(t1, x, y1 - 35);
       ctx.font = `400 11px ${Chart.defaults.font.family}`; ctx.fillText(t2, x, y1 - 20);
     }
     ctx.restore();
@@ -56,7 +56,7 @@
       options: { animation: false, responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
         layout: { padding: { right: compact ? 52 : 170, top: small ? 6 : 40 } },
         plugins: { legend: { display: false }, endLabels: { compact, size: small ? 11 : 12 },
-          tooltip: { backgroundColor: '#fff', borderColor: C.grid, borderWidth: 1, titleColor: C.navy, bodyColor: '#1a1f29',
+          tooltip: { backgroundColor: '#fff', borderColor: C.grid, borderWidth: 1, titleColor: '#000', bodyColor: '#000',
             callbacks: { title: it => it[0].dataIndex === 0 ? 'At close' : qName(it[0].dataIndex), label: c => `${c.dataset.label}: ${fm(c.parsed.y * 1e6)}M` } } },
         scales: {
           x: { grid: { color: c => (c.index % 4 === 0 ? '#e3e6eb' : 'rgba(0,0,0,0)'), drawTicks: false }, border: { color: C.navy }, ticks: { maxRotation: 0, autoSkip: false, font: { size: small ? 10 : 12 } } },
